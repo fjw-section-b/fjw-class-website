@@ -238,7 +238,7 @@ const C = {
   assignments: { read: "member", post: isStaff, tag: "Assignment", sort: "due",
     f: [["title", "Title", "", 1], ["body", "Details", "ta", 0], ["due", "Due date", "date", 1], ["fileUrl", "File link", "url", 0]] },
   posts: { read: "public", post: isMember, tag: "Student", note: 1,
-    f: [["title", "Title", "", 1], ["body", "Write your article or idea", "ta", 1], ["fileUrl", "File link (Google Drive PDF)", "url", 0]] },
+    f: [["title", "Title", "", 1], ["subject", "Select Subject", "select", 1], ["body", "Write your article or idea", "ta", 1], ["fileUrl", "File link (Google Drive PDF)", "url", 0]] },
   resources: { read: "member", post: isMember, tag: "Resource", note: 1,
     f: [["title", "Title", "", 1], ["body", "Description", "ta", 0], ["fileUrl", "Link (Drive, article, video)", "url", 1]] }
 };
@@ -249,10 +249,20 @@ const fmt = ts => ts && ts.toDate ? dfmt(ts.toDate()) : "";
 for (const [k, c] of Object.entries(C)) {
   c.form = el("div", "card item hidden"); c.in = {}; c.msg = el("p", "empty hidden");
   for (const [n, l, t, r] of c.f) {
-    if (t === "date") c.form.append(el("p", "hint", l));
-    const i = el(t === "ta" ? "textarea" : "input");
-    if (t !== "ta") i.type = t || "text";
-    i.placeholder = l + (r ? "" : " (optional)"); i.maxLength = t === "ta" ? 3000 : 500;
+    if (t === "date" || t === "select") c.form.append(el("p", "hint", l));
+    let i;
+    if (t === "select") {
+      i = el("select");
+      i.append(new Option("Choose a subject", ""));
+      i.append(new Option("Media Theories", "Media Theories"));
+      i.append(new Option("Foreign Journalism Writing", "Foreign Journalism Writing"));
+    } else {
+      i = el(t === "ta" ? "textarea" : "input");
+      if (t !== "ta") i.type = t || "text";
+      i.placeholder = l + (r ? "" : " (optional)");
+    }
+    if (t === "select") i.setAttribute("aria-label", l);
+    i.maxLength = t === "ta" ? 3000 : 500;
     c.in[n] = i; c.form.append(i);
     if (n === "fileUrl") {
       const fi = el("input"); fi.type = "file"; fi.accept = "application/pdf,image/jpeg,image/png";
@@ -270,7 +280,10 @@ for (const [k, c] of Object.entries(C)) {
   const b = el("button", "btn", "Publish"); b.style.marginTop = "0"; c.form.append(b);
   b.onclick = async () => {
     const d = {};
-    for (const [n, l, t, r] of c.f) { d[n] = c.in[n].value.trim(); if (r && !d[n]) return alert("Please fill in: " + l); }
+    for (const [n, l, t, r] of c.f) {
+      d[n] = c.in[n].value.trim();
+      if (r && !d[n]) return alert("Please fill in: " + l);
+    }
     if (d.fileUrl && !d.fileUrl.startsWith("https://")) return alert("The link must start with https://");
     b.disabled = true;
     try {
