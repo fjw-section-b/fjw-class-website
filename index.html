@@ -276,7 +276,14 @@ function subscribe() {
     c.msg.classList.toggle("hidden", can || !c.note);
     c.msg.textContent = user ? "Your email is not on the class list yet. Ask your class rep to add you." : "Sign in with your class Google account to continue.";
     if (c.read === "member" && !isMember()) { c.list.replaceChildren(el("p", "empty", c.msg.textContent)); continue; }
-    const q = query(collection(db, k), orderBy(c.sort || "createdAt", c.sort ? "asc" : "desc"));
+    if (k === "posts" && !user) {
+  c.list.replaceChildren(el("p", "empty", "Please sign in to view posts."));
+  continue;
+}
+
+const q = k === "posts" && !isStaff()
+  ? query(collection(db, k), where("uid", "==", user.uid))
+  : query(collection(db, k), orderBy(c.sort || "createdAt", c.sort ? "asc" : "desc"));
     unsubs.push(onSnapshot(q, snap => {
       c.list.replaceChildren();
       if (snap.empty) c.list.append(el("p", "empty", "Nothing here yet."));
