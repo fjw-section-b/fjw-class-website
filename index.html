@@ -51,12 +51,16 @@ button,a{font:inherit}button{cursor:pointer}
 .due{color:#c2410c;font-weight:bold;margin:0 0 8px}
 .btn{display:inline-block;background:var(--primary);color:#fff;padding:10px 16px;border-radius:8px;text-decoration:none;border:0;font-size:13px;margin-top:14px}
 .btn.top{margin:0}.btn.danger{background:#d9534f;margin-left:8px;padding:7px 12px;font-size:12px}
-.btn:disabled{opacity:.6}
+.btn:disabled{opacity:.6;cursor:not-allowed}
 input,textarea,select{width:100%;padding:12px;margin-bottom:12px;border:1px solid var(--border);border-radius:8px;font:inherit;background:var(--surface);color:var(--text)}
 textarea{min-height:100px;resize:vertical}
 .hint{font-size:12px;color:var(--muted);margin:-4px 0 6px}
 .page{display:none}.page.active{display:block}
 .mobile-menu{display:none}
+.admin-subject-tools{margin-top:15px;padding:13px;border:1px dashed var(--border);border-radius:10px}
+.admin-subject-tools label{display:block;font-size:12px;color:var(--muted);margin-bottom:7px}
+.admin-subject-tools select{margin-bottom:0}
+.admin-subject-tools .btn{margin-top:9px}
 footer{text-align:center;color:var(--muted);font-size:11px;padding:30px 0}
 @media(max-width:850px){.sidebar{transform:translateX(-100%);transition:.25s}.sidebar.open{transform:none}.main{margin-left:0}.mobile-menu{display:block}.content{padding:25px 18px}}
 @media(max-width:550px){.grid{grid-template-columns:1fr}.welcome{padding:27px 22px}.welcome h1{font-size:25px}.topbar{padding:0 18px}}
@@ -70,11 +74,9 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:30px 0}
   <a href="#announcements" class="nav-link" data-page="announcements">◈ Announcements</a>
   <a href="#assignments" class="nav-link" data-page="assignments">☑ Assignments</a>
   <a href="#posts" class="nav-link" data-page="posts">▤ Student Posts</a>
-
   <div class="nav-label">SUBJECTS</div>
   <a href="#media-theories" class="nav-link" data-page="media-theories">◈ Media Theories</a>
   <a href="#foreign-journalism" class="nav-link" data-page="foreign-journalism">◈ Foreign Journalism Writing</a>
-
   <div class="nav-label">COMMUNITY</div>
   <a href="#resources" class="nav-link" data-page="resources">▧ Resources</a>
   <a href="#share" class="nav-link" data-page="share">✎ Share Your Work</a>
@@ -87,7 +89,6 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:30px 0}
     <div class="sidebar-footer">Foreign Journalism Writing<br>Lebanese University · Section B</div>
   </div>
 </aside>
-
 <main class="main">
 <header class="topbar">
   <div class="top-actions"><button class="icon-btn mobile-menu" id="menuBtn">☰</button><span class="top-title" id="pageTitle">Dashboard</span></div>
@@ -98,7 +99,6 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:30px 0}
   </div>
 </header>
 <div class="content">
-
 <section class="page active" id="home">
   <div class="welcome">
     <div class="welcome-tag">FOREIGN JOURNALISM WRITING · SECTION B</div>
@@ -116,11 +116,9 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:30px 0}
   <div class="section-heading"><h2>Latest Announcements</h2><a href="#announcements" data-page="announcements">View all →</a></div>
   <div id="homeAnn"><p class="empty">Loading…</p></div>
 </section>
-
 <section class="page" id="announcements"><div class="section-heading"><h2>Class Announcements</h2></div><div id="F-announcements"></div><div id="L-announcements"></div></section>
 <section class="page" id="assignments"><div class="section-heading"><h2>Assignments &amp; Deadlines</h2></div><div id="F-assignments"></div><div id="L-assignments"></div></section>
 <section class="page" id="posts"><div class="section-heading"><h2>Student Posts</h2></div><div id="L-posts"></div></section>
-
 <section class="page" id="media-theories">
   <div class="section-heading">
     <h2>Media Theories</h2>
@@ -128,7 +126,6 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:30px 0}
   </div>
   <div id="L-media-theories"><p class="empty">Loading posts…</p></div>
 </section>
-
 <section class="page" id="foreign-journalism">
   <div class="section-heading">
     <h2>Foreign Journalism Writing</h2>
@@ -136,15 +133,12 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:30px 0}
   </div>
   <div id="L-foreign-journalism"><p class="empty">Loading posts…</p></div>
 </section>
-
 <section class="page" id="resources"><div class="section-heading"><h2>Learning Resources</h2></div><div id="F-resources"></div><div id="L-resources"></div></section>
 <section class="page" id="share"><div class="section-heading"><h2>Share Your Work</h2></div><div id="F-posts"></div></section>
-
 <section class="page" id="about">
   <div class="section-heading"><h2>About FJW</h2></div>
   <div class="card"><h3>One Class. One Community.</h3><p>FJW Section B is a dedicated digital space designed to connect students, organize class information and encourage collaboration at the Lebanese University.</p></div>
 </section>
-
 <section class="page" id="members">
   <div class="section-heading"><h2>Staff &amp; Roles</h2></div>
   <div class="card item">
@@ -155,26 +149,21 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:30px 0}
   </div>
   <div id="mList"></div>
 </section>
-
 <section class="page" id="profile">
   <div class="section-heading"><h2>My Profile</h2></div>
   <div class="card" id="profileBox"><p class="empty">Sign in to see your profile.</p></div>
 </section>
-
 <section class="page" id="settings">
   <div class="section-heading"><h2>Settings</h2></div>
   <div class="card"><h3>Appearance</h3><button class="icon-btn" id="themeBtn2">☾</button><p style="margin-top:10px">Switch between Light and Dark Mode.</p></div>
 </section>
-
 <footer>FJW · Foreign Journalism Writing · Lebanese University</footer>
 </div>
 </main>
-
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
-import { getFirestore, collection, doc, getDoc, setDoc, addDoc, deleteDoc, query, where, orderBy, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
-
+import { getFirestore, collection, doc, getDoc, setDoc, addDoc, updateDoc, deleteDoc, query, where, orderBy, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 const app = initializeApp({
   apiKey: "AIzaSyA1eIDoDDriIQi8u9pOOFK6v9VsjTKkf1I",
   authDomain: "fjw-section-b.firebaseapp.com",
@@ -186,6 +175,8 @@ const app = initializeApp({
 });
 const auth = getAuth(app), db = getFirestore(app);
 const ADMIN = "sajjadmedlij@gmail.com";
+const SUBJECTS = ["Media Theories", "Foreign Journalism Writing"];
+const isSuperAdmin = () => !!user && user.email?.toLowerCase() === ADMIN && role === "super_admin";
 // Supabase Storage (public key, safe to expose; the bucket limits size and file types)
 const SB = "https://ldeivcxrowpwhuftranq.supabase.co";
 const SBKEY = "sb_publishable_xZDGBkelm6VzbzwRhORejg_Tr_-0dZa";
@@ -202,7 +193,6 @@ const $ = id => document.getElementById(id);
 let user = null, role = null, unsubs = [];
 const isMember = () => !!role;
 const isStaff = () => ["super_admin", "professor", "rep"].includes(role);
-
 // Navigation
 const names = {
   home: "Dashboard",
@@ -232,7 +222,6 @@ const theme = () => { document.body.classList.toggle("dark"); $("themeBtn").text
 $("themeBtn").onclick = $("themeBtn2").onclick = theme;
 $("menuBtn").onclick = () => $("sidebar").classList.toggle("open");
 if (location.hash.length > 1) navigate(location.hash.slice(1));
-
 // Content
 const C = {
   announcements: { read: "public", post: isStaff, tag: "Official",
@@ -247,7 +236,6 @@ const C = {
 function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
 const dfmt = d => d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
 const fmt = ts => ts && ts.toDate ? dfmt(ts.toDate()) : "";
-
 for (const [k, c] of Object.entries(C)) {
   c.form = el("div", "card item hidden"); c.in = {}; c.msg = el("p", "empty hidden");
   for (const [n, l, t, r] of c.f) {
@@ -298,7 +286,23 @@ for (const [k, c] of Object.entries(C)) {
   $("F-" + k).append(c.msg, c.form);
   c.list = $("L-" + k);
 }
-
+async function savePostSubject(postId, select, button) {
+  const chosen = select.value;
+  if (!SUBJECTS.includes(chosen)) return alert("Please select a valid subject.");
+  if (!isSuperAdmin()) return alert("Only the Super Admin can assign a subject.");
+  const oldText = button.textContent;
+  button.disabled = true;
+  button.textContent = "Saving…";
+  try {
+    await updateDoc(doc(db, "posts", postId), { subject: chosen });
+    button.textContent = "Saved ✓";
+    setTimeout(() => { button.textContent = oldText; button.disabled = false; }, 1200);
+  } catch (e) {
+    alert("Could not update subject: " + e.message + "\nCheck that the updated Firestore Rules have been published.");
+    button.textContent = oldText;
+    button.disabled = false;
+  }
+}
 function card(k, d, noDel, showSubject = true) {
   const x = d.data(), box = el("div", "card item");
   box.append(el("span", "tag", C[k].tag), el("h3", "", x.title));
@@ -309,6 +313,22 @@ function card(k, d, noDel, showSubject = true) {
     const a = el("a", "btn", "Open file"); a.href = x.fileUrl; a.target = "_blank"; a.rel = "noopener noreferrer"; box.append(a);
   }
   box.append(el("div", "meta", (x.authorName ? x.authorName + " · " : "") + fmt(x.createdAt)));
+
+  // Super Admin only: assign or reassign an existing post to a subject.
+  if (k === "posts" && isSuperAdmin()) {
+    const tools = el("div", "admin-subject-tools");
+    const label = el("label", "", "Assign this post to a subject");
+    const select = el("select");
+    select.append(new Option("Choose a subject", ""));
+    SUBJECTS.forEach(subject => select.append(new Option(subject, subject)));
+    if (SUBJECTS.includes(x.subject)) select.value = x.subject;
+    const save = el("button", "btn", "Save subject");
+    save.type = "button";
+    save.onclick = () => savePostSubject(d.id, select, save);
+    tools.append(label, select, save);
+    box.append(tools);
+  }
+
   if (!noDel && user && (x.uid === user.uid || isStaff())) {
     const b = el("button", "btn danger", "Delete");
     b.onclick = () => confirm("Delete this item?") && deleteDoc(doc(db, k, d.id)).catch(e => alert(e.message));
@@ -316,7 +336,6 @@ function card(k, d, noDel, showSubject = true) {
   }
   return box;
 }
-
 function subscribe() {
   unsubs.forEach(u => u()); unsubs = [];
   for (const [k, c] of Object.entries(C)) {
@@ -331,7 +350,6 @@ function subscribe() {
       $("L-foreign-journalism").replaceChildren(el("p", "empty", "Please sign in to view posts."));
       continue;
     }
-
     const q = k === "posts" && !isStaff()
       ? query(collection(db, k), where("uid", "==", user.uid))
       : query(collection(db, k), orderBy(c.sort || "createdAt", c.sort ? "asc" : "desc"));
@@ -339,7 +357,6 @@ function subscribe() {
       c.list.replaceChildren();
       if (snap.empty) c.list.append(el("p", "empty", "Nothing here yet."));
       snap.forEach(d => c.list.append(card(k, d)));
-
       if (k === "posts") {
         const subjectLists = [
           { id: "L-media-theories", subject: "Media Theories" },
@@ -356,7 +373,6 @@ function subscribe() {
           }
         });
       }
-
       if (k === "announcements") {
         $("homeAnn").replaceChildren();
         if (snap.empty) $("homeAnn").append(el("p", "empty", "No announcements yet."));
@@ -385,7 +401,6 @@ function subscribe() {
     });
   }, () => {}));
 }
-
 $("mBtn").onclick = async () => {
   const email = $("mEmail").value.trim().toLowerCase();
   if (!email.includes("@")) return alert("Enter a valid email.");
@@ -394,9 +409,7 @@ $("mBtn").onclick = async () => {
     $("mEmail").value = ""; $("mName").value = "";
   } catch (e) { alert("Could not add: " + e.message); }
 };
-
 $("loginBtn").onclick = () => signInWithPopup(auth, new GoogleAuthProvider()).catch(e => alert("Sign-in failed: " + e.message));
-
 onAuthStateChanged(auth, async u => {
   user = u; role = null;
   if (u) {
