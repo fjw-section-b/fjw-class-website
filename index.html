@@ -126,6 +126,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:30px 0}
     <h2>Media Theories</h2>
     <p>Welcome to the Media Theories subject page.</p>
   </div>
+  <div id="L-media-theories"><p class="empty">Loading posts…</p></div>
 </section>
 
 <section class="page" id="foreign-journalism">
@@ -133,6 +134,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:30px 0}
     <h2>Foreign Journalism Writing</h2>
     <p>Welcome to the Foreign Journalism Writing subject page.</p>
   </div>
+  <div id="L-foreign-journalism"><p class="empty">Loading posts…</p></div>
 </section>
 
 <section class="page" id="resources"><div class="section-heading"><h2>Learning Resources</h2></div><div id="F-resources"></div><div id="L-resources"></div></section>
@@ -297,9 +299,10 @@ for (const [k, c] of Object.entries(C)) {
   c.list = $("L-" + k);
 }
 
-function card(k, d, noDel) {
+function card(k, d, noDel, showSubject = true) {
   const x = d.data(), box = el("div", "card item");
   box.append(el("span", "tag", C[k].tag), el("h3", "", x.title));
+  if (showSubject && x.subject) box.append(el("div", "meta", "Subject: " + x.subject));
   if (x.due) box.append(el("div", "meta due", "Due: " + dfmt(new Date(x.due + "T00:00"))));
   if (x.body) box.append(el("p", "", x.body));
   if (typeof x.fileUrl === "string" && x.fileUrl.startsWith("https://")) {
@@ -324,6 +327,8 @@ function subscribe() {
     if (c.read === "member" && !isMember()) { c.list.replaceChildren(el("p", "empty", c.msg.textContent)); continue; }
     if (k === "posts" && !user) {
       c.list.replaceChildren(el("p", "empty", "Please sign in to view posts."));
+      $("L-media-theories").replaceChildren(el("p", "empty", "Please sign in to view posts."));
+      $("L-foreign-journalism").replaceChildren(el("p", "empty", "Please sign in to view posts."));
       continue;
     }
 
@@ -334,12 +339,36 @@ function subscribe() {
       c.list.replaceChildren();
       if (snap.empty) c.list.append(el("p", "empty", "Nothing here yet."));
       snap.forEach(d => c.list.append(card(k, d)));
+
+      if (k === "posts") {
+        const subjectLists = [
+          { id: "L-media-theories", subject: "Media Theories" },
+          { id: "L-foreign-journalism", subject: "Foreign Journalism Writing" }
+        ];
+        subjectLists.forEach(item => {
+          const target = $(item.id);
+          const matching = snap.docs.filter(d => d.data().subject === item.subject);
+          target.replaceChildren();
+          if (!matching.length) {
+            target.append(el("p", "empty", "No posts for this subject yet."));
+          } else {
+            matching.forEach(d => target.append(card("posts", d, false, false)));
+          }
+        });
+      }
+
       if (k === "announcements") {
         $("homeAnn").replaceChildren();
         if (snap.empty) $("homeAnn").append(el("p", "empty", "No announcements yet."));
         snap.docs.slice(0, 3).forEach(d => $("homeAnn").append(card(k, d, true)));
       }
-    }, () => c.list.replaceChildren(el("p", "empty", "Could not load this section."))));
+    }, () => {
+      c.list.replaceChildren(el("p", "empty", "Could not load this section."));
+      if (k === "posts") {
+        $("L-media-theories").replaceChildren(el("p", "empty", "Could not load posts."));
+        $("L-foreign-journalism").replaceChildren(el("p", "empty", "Could not load posts."));
+      }
+    }));
   }
   $("navMembers").classList.toggle("hidden", !isStaff());
   if (isStaff()) unsubs.push(onSnapshot(collection(db, "members"), snap => {
