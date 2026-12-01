@@ -239,6 +239,7 @@ import {
 getAuth,
 GoogleAuthProvider,
 signInWithRedirect,
+signInWithPopup,
 getRedirectResult,
 signOut,
 onAuthStateChanged
@@ -401,7 +402,7 @@ if (location.hash.length > 1)
 navigate(location.hash.slice(1));
 
 
-// GOOGLE SIGN IN - REDIRECT
+// GOOGLE SIGN IN - POPUP (with redirect fallback)
 
 $("loginBtn").onclick = async () => {
 
@@ -411,21 +412,43 @@ if (loginInProgress || auth.currentUser) return;
 
 loginInProgress = true;
 btn.disabled = true;
-btn.textContent = "Redirecting...";
+btn.textContent = "Signing in...";
 
 try {
 
-await signInWithRedirect(auth,googleProvider);
+await signInWithPopup(auth,googleProvider);
 
 } catch(error) {
 
 console.error("Google sign-in error:",error);
 
+let err = error;
+
+if (
+err.code === "auth/popup-blocked" ||
+err.code === "auth/operation-not-supported-in-this-environment"
+) {
+
+try {
+await signInWithRedirect(auth,googleProvider);
+return;
+} catch(e) {
+err = e;
+}
+
+}
+
+if (
+err.code !== "auth/popup-closed-by-user" &&
+err.code !== "auth/cancelled-popup-request"
+)
+alert("Sign-in failed: " + err.message);
+
+} finally {
+
 loginInProgress = false;
 btn.disabled = false;
 btn.textContent = "Sign in";
-
-alert("Sign-in failed: " + error.message);
 
 }
 
